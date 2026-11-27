@@ -38,8 +38,7 @@ WITH monthly_revenue AS (
     JOIN dim_product pr ON fs.product_id = pr.product_id 
     GROUP BY 
         dd.year, dd.month_number, 
-        dp.country, dp.region, pr.category
-),
+        dp.country, dp.region, pr.category),
 
 lagged AS (
     SELECT 
@@ -48,13 +47,12 @@ lagged AS (
             PARTITION BY country, region, category 
             ORDER BY month_start_date
         ) AS prev_revenue
-    FROM monthly_revenue
-)
+    FROM monthly_revenue)
 
 SELECT 
     year, 
     month_number,
-    month_start_date,   -- ✅ ADD THIS
+    month_start_date,
     country, 
     region, 
     category, 
